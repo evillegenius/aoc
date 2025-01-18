@@ -74,3 +74,16 @@ class V(NamedTuple):
 
     def Left(self):
         return V(-self.dc, self.dr)
+
+UP = V(-1, 0)
+DOWN = V(1, 0)
+LEFT = V(0, -1)
+RIGHT = V(0, 1)
+
+NORTH = UP
+SOUTH = DOWN
+EAST = RIGHT
+WEST = LEFT
+
+DIRECTIONS = (RIGHT, UP, LEFT, DOWN)
+
