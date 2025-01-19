@@ -20,7 +20,7 @@ AOC_YEAR_DIR="${AOC_ROOT}/${AOC_YEAR}"
 AOC_DAY_DIR="${AOC_YEAR_DIR}/${AOC_DAY}"
 
 if [[ ! -d "${AOC_YEAR_DIR}" ]]; then
-    printf "The directory %s does not exist. Shall I create it? " "${AOC_YEAR}"
+    printf "The directory %s does not exist. Shall I create it? " "${AOC_YEAR_DIR}"
     if read -q; then
         echo ""
     else
@@ -29,8 +29,8 @@ if [[ ! -d "${AOC_YEAR_DIR}" ]]; then
         return 1
     fi
 
-    echo "Creating ${AOC_YEAR}"
-    mkdir -p ${AOC_YEAR}
+    echo "Creating ${AOC_YEAR_DIR}"
+    mkdir -p ${AOC_YEAR_DIR}
 
     # for d in `seq -w 1 25`
     # do
@@ -46,7 +46,7 @@ if [[ ! -d "${AOC_DAY_DIR}" ]]; then
 fi
 
 if [[ ! -f "${AOC_DAY_DIR}/Day${day}.py" ]]; then
-    sed -e "s/DayXX/Day${day}/g" <$AOC_ROOT/template/DayXX.py >$AOC_YEAR/$day/Day${day}.py
+    sed -e "s/DayXX/Day${day}/g" <$AOC_ROOT/template/DayXX.py >$AOC_DAY_DIR/Day${day}.py
     echo "Created $AOC_DAY_DIR/Day${day}.py"
 fi
 
